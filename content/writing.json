@@ -3,23 +3,21 @@
   "section_title": "WriteUps",
   "items": [
     {
-      "id": "w-sample-1",
+      "id": "w-1795803869098",
       "number": "01",
       "date": "2025",
       "difficulty": "Easy",
       "difficulty_class": "easy",
-      "title": "picoCTF \u2014 Buffer Overflow 101",
-      "excerpt": "Exploiting an x86 stack buffer overflow with pattern offset analysis and ret2win.",
-      "cover_image": "/uploads/win_xp_chill_1795368713.jpg",
+      "title": "My Brain is a Spider Web",
+      "excerpt": "nothing much",
+      "cover_image": "/uploads/brain_1795804195.png",
       "tags": [
-        "picoCTF",
-        "Binary",
-        "Buffer Overflow"
+        "Brian"
       ],
       "links": [
         {
           "title": "Read",
-          "url": "https://medium.com"
+          "url": "https://medium.com/@ashikrasul888/my-brain-is-a-spider-web-8e11583ce0e0?sharedUserId=ashikrasul888"
         }
       ]
     }

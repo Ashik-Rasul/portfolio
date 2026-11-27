@@ -10,7 +10,7 @@
       "title": "Smart Log Analyzer Intrusion Detector",
       "description": "Analyzes system log files to detect suspicious activities such as failed login attempts and unauthorized access. It helps users identify possible security threats using basic rule-based detection techniques.",
       "approach": "Rule-based pattern matching against syslog and auth.log files to flag anomalous authentication events and escalation attempts.",
-      "image_url": "/uploads/brain_1795368402.png",
+      "image_url": "/uploads/logg_1795804584.png",
       "tags": [
         "Security",
         "Log Analysis",
@@ -18,27 +18,9 @@
       ],
       "links": [
         {
-          "id": "link-1795368404123-05ob",
+          "id": "link-1795804586525-7f3w",
           "title": "View Repository",
           "url": "https://github.com/Ashik-Rasul/Smart-Log-Analyzer-Intrusion-Detector"
-        }
-      ]
-    },
-    {
-      "id": "proj-1795368503932",
-      "case_id": "CASE-2025-002",
-      "status": "IN PROGRESS",
-      "status_class": "in progress",
-      "title": "asss",
-      "description": "asss",
-      "approach": "ass",
-      "image_url": "/uploads/aprilia-rs-660_1795368501.jpg",
-      "tags": [],
-      "links": [
-        {
-          "id": "link-1795368599046-2keo",
-          "title": "View Repository",
-          "url": "ass"
         }
       ]
     }
