@@ -1,0 +1,81 @@
+{
+  "section_index": "02",
+  "section_title": "Technical Index",
+  "intro_text": "Technologies, frameworks, and methodologies documented across offensive security, defensive operations, programming, and digital forensics.",
+  "categories": [
+    {
+      "id": "cat-offensive",
+      "number": "01",
+      "title": "OFFENSIVE SECURITY",
+      "slug": "offensive",
+      "description": "Tools and techniques for offensive testing and vulnerability discovery",
+      "skills": [
+        "Burp Suite",
+        "Nmap",
+        "sqlmap"
+      ]
+    },
+    {
+      "id": "cat-defensive",
+      "number": "02",
+      "title": "DEFENSIVE SECURITY",
+      "slug": "defensive",
+      "description": "Defensive analysis, packet inspection, and intrusion detection",
+      "skills": [
+        "Wireshark",
+        "Snort"
+      ]
+    },
+    {
+      "id": "cat-programming",
+      "number": "03",
+      "title": "PROGRAMMING",
+      "slug": "programming",
+      "description": "Languages for scripting, automation, and exploit development",
+      "skills": [
+        "Python",
+        "Bash",
+        "Powershell"
+      ]
+    },
+    {
+      "id": "cat-tools",
+      "number": "04",
+      "title": "TOOLS & PLATFORMS",
+      "slug": "tools",
+      "description": "Environments, containerization, and developer tools",
+      "skills": [
+        "Linux",
+        "Git",
+        "Docker",
+        "Kali Linux",
+        "VirtualBox",
+        "VS Code"
+      ]
+    },
+    {
+      "id": "cat-networking",
+      "number": "05",
+      "title": "NETWORKING",
+      "slug": "networking",
+      "description": "Protocols, packet flows, routing, and network defense",
+      "skills": [
+        "iptables"
+      ]
+    },
+    {
+      "id": "cat-forensics",
+      "number": "06",
+      "title": "FORENSICS",
+      "slug": "forensics",
+      "description": "Digital forensics, memory analysis, steganography, and metadata analysis",
+      "skills": [
+        "Autopsy",
+        "Steganography",
+        "ExifTool",
+        "CyberChef",
+        "FTK Imager"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "section_index": "01",
+  "section_title": "About",
+  "paragraphs": [
+    {
+      "id": "p-1",
+      "text": "Cybersecurity enthusiast exploring the depths of digital security. Active CTF player with interests in penetration testing, reverse engineering, and digital forensics. Building skills one exploit at a time."
+    },
+    {
+      "id": "p-2",
+      "text": "Currently pursuing B.Tech CSE with Cybersecurity at Sathyabama Institute of Science and Technology. Open to collaborate on security projects."
+    }
+  ],
+  "dossier": [
+    {
+      "id": "dos-1",
+      "label": "Name",
+      "value": "Ashik Rasul",
+      "is_accent": false
+    },
+    {
+      "id": "dos-2",
+      "label": "Alias",
+      "value": "ash0x",
+      "is_accent": true
+    },
+    {
+      "id": "dos-3",
+      "label": "Role",
+      "value": "Cybersecurity Enthusiast",
+      "is_accent": false
+    },
+    {
+      "id": "dos-4",
+      "label": "Location",
+      "value": "127.0.0.1",
+      "is_accent": true
+    },
+    {
+      "id": "dos-5",
+      "label": "Interests",
+      "value": "Penetration Testing, Reverse Engineering, Digital Forensics, CTF Competitions",
+      "is_accent": false
+    },
+    {
+      "id": "dos-6",
+      "label": "Open To",
+      "value": "Talk TESTTTTTINGGG",
+      "is_accent": false
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-1",
+      "status": "COMPLETED",
+      "status_type": "completed",
+      "has_pulse": false,
+      "title": "Gurukshetra Public School",
+      "detail": "Secondary Education",
+      "description": "Completed schooling with a strong foundation in science and technology."
+    },
+    {
+      "id": "edu-2",
+      "status": "PURSUING",
+      "status_type": "pursuing",
+      "has_pulse": true,
+      "title": "Sathyabama Institute of Science and Technology",
+      "detail": "B.Tech CSE with Cybersecurity",
+      "description": "Currently pursuing undergraduate degree with specialization in cybersecurity. Active in CTF competitions and security research."
+    }
+  ],
+  "hero": {
+    "case_id": "AR-2025-001",
+    "prefix": "Cybersecurity Enthusiast \u00b7 CTF Player \u00b7 Developer",
+    "first_name": "Ashik",
+    "last_name": "Rasul",
+    "alias": "ash0x",
+    "description": "Cybersecurity enthusiast exploring the depths of digital security. Active CTF player with interests in penetration testing, reverse engineering, and digital forensics. Building skills one exploit at a time.",
+    "stats": [
+      {
+        "id": "stat-1",
+        "label": "STATUS",
+        "value": "ACTIVE",
+        "is_active": true
+      },
+      {
+        "id": "stat-2",
+        "label": "LOCATION",
+        "value": "INDIA",
+        "is_active": false
+      },
+      {
+        "id": "stat-3",
+        "label": "MODE",
+        "value": "OFFENSIVE + DEFENSIVE",
+        "is_active": false
+      }
+    ],
+    "actions": [
+      {
+        "id": "act-1",
+        "label": "View Projects",
+        "url": "#projects",
+        "style": "btn-primary"
+      },
+      {
+        "id": "act-2",
+        "label": "About Me",
+        "url": "#about",
+        "style": "btn-outline"
+      },
+      {
+        "id": "act-3",
+        "label": "GitHub",
+        "url": "https://github.com/Ashik-Rasul",
+        "style": "btn-ghost",
+        "is_external": true,
+        "has_arrow": true
+      }
+    ],
+    "scan_ref": "SCAN_REF: 44.7831\u00b0N 20.4428\u00b0E"
+  },
+  "meta": {
+    "site_title": "Ashik Rasul | Cybersecurity Portfolio",
+    "meta_description": "Portfolio of Ashik Rasul \u2014 cybersecurity enthusiast, CTF player, and developer. Explore projects, writeups, and skills.",
+    "author": "Ashik Rasul",
+    "keywords": "cybersecurity, portfolio, CTF, security, Ashik Rasul, pen testing, writeups, digital forensics"
+  },
+  "footer": {
+    "tagline": "Cybersecurity Enthusiast & CTF Player",
+    "made_text": "Obsidian Archive",
+    "copyright_name": "Ashik Rasul",
+    "social_links": [
+      {
+        "id": "soc-1",
+        "name": "GitHub",
+        "url": "https://github.com/Ashik-Rasul",
+        "icon": "github"
+      },
+      {
+        "id": "soc-2",
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/in/ashik-rasul8ash0x",
+        "icon": "linkedin"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-public",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Cybersecurity & CTF Portfolio - Obsidian Archive Theme",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.4.1"
+  }
+}

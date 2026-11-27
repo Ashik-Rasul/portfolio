@@ -1,0 +1,27 @@
+{
+  "section_index": "04",
+  "section_title": "WriteUps",
+  "items": [
+    {
+      "id": "w-sample-1",
+      "number": "01",
+      "date": "2025",
+      "difficulty": "Easy",
+      "difficulty_class": "easy",
+      "title": "picoCTF \u2014 Buffer Overflow 101",
+      "excerpt": "Exploiting an x86 stack buffer overflow with pattern offset analysis and ret2win.",
+      "cover_image": "/uploads/win_xp_chill_1795368713.jpg",
+      "tags": [
+        "picoCTF",
+        "Binary",
+        "Buffer Overflow"
+      ],
+      "links": [
+        {
+          "title": "Read",
+          "url": "https://medium.com"
+        }
+      ]
+    }
+  ]
+}
