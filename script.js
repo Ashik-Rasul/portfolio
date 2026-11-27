@@ -323,8 +323,12 @@ function escapeHtml(str) {
 
 function sanitizeUrl(url) {
   if (!url || typeof url !== 'string') return '#';
-  const clean = url.trim();
-  if (/^(https?:\/\/|\/|#|mailto:)/i.test(clean)) {
+  let clean = url.trim();
+  // Strip leading slash from /uploads/ for GitHub Pages subpath compatibility
+  if (clean.startsWith('/uploads/')) {
+    clean = clean.substring(1);
+  }
+  if (/^(https?:\/\/|\/|#|mailto:|uploads\/|\.\/)/i.test(clean)) {
     return clean;
   }
   return '#';

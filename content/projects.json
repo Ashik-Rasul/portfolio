@@ -10,7 +10,7 @@
       "title": "Smart Log Analyzer Intrusion Detector",
       "description": "Analyzes system log files to detect suspicious activities such as failed login attempts and unauthorized access. It helps users identify possible security threats using basic rule-based detection techniques.",
       "approach": "Rule-based pattern matching against syslog and auth.log files to flag anomalous authentication events and escalation attempts.",
-      "image_url": "/uploads/logg_1795804584.png",
+      "image_url": "uploads/logg_1795804584.png",
       "tags": [
         "Security",
         "Log Analysis",
