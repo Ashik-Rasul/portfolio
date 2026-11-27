@@ -311,6 +311,25 @@ async function loadDynamicPortfolioContent() {
   }
 }
 
+function escapeHtml(str) {
+  if (typeof str !== 'string') return String(str || '');
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function sanitizeUrl(url) {
+  if (!url || typeof url !== 'string') return '#';
+  const clean = url.trim();
+  if (/^(https?:\/\/|\/|#|mailto:)/i.test(clean)) {
+    return clean;
+  }
+  return '#';
+}
+
 function hydrateHero(hero) {
   const caseIdVal = document.querySelector('.hero-case-id .case-id-value');
   if (caseIdVal && hero.case_id) caseIdVal.textContent = hero.case_id;
@@ -326,7 +345,7 @@ function hydrateHero(hero) {
 
   const alias = document.querySelector('.hero-alias');
   if (alias && hero.alias) {
-    alias.innerHTML = `&gt; a.k.a <span class="accent">${hero.alias}</span>`;
+    alias.innerHTML = `&gt; a.k.a <span class="accent">${escapeHtml(hero.alias)}</span>`;
   }
 
   const desc = document.querySelector('.hero-description');
@@ -335,7 +354,7 @@ function hydrateHero(hero) {
   const statsContainer = document.querySelector('.hero-stats');
   if (statsContainer && Array.isArray(hero.stats) && hero.stats.length) {
     statsContainer.innerHTML = hero.stats.map((st, i) => `
-      <span class="stat-item"><span class="stat-label">${st.label}</span> <span class="stat-value ${st.is_active ? 'active' : ''}">${st.value}</span></span>
+      <span class="stat-item"><span class="stat-label">${escapeHtml(st.label)}</span> <span class="stat-value ${st.is_active ? 'active' : ''}">${escapeHtml(st.value)}</span></span>
       ${i < hero.stats.length - 1 ? '<span class="stat-divider">/</span>' : ''}
     `).join('');
   }
@@ -343,12 +362,12 @@ function hydrateHero(hero) {
   const actionsContainer = document.querySelector('.hero-actions');
   if (actionsContainer && Array.isArray(hero.actions) && hero.actions.length) {
     actionsContainer.innerHTML = hero.actions.map(act => {
-      const href = act.url || act.href || '#';
+      const href = sanitizeUrl(act.url || act.href || '#');
       const style = act.style || act.btn_class || 'btn-primary';
       const isExt = act.is_external || href.startsWith('http');
       return `
-        <a href="${href}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn ${style} mono">
-          ${act.label} ${(act.has_arrow || isExt) ? '<span class="btn-arrow">&rarr;</span>' : ''}
+        <a href="${href}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn ${escapeHtml(style)} mono">
+          ${escapeHtml(act.label)} ${(act.has_arrow || isExt) ? '<span class="btn-arrow">&rarr;</span>' : ''}
         </a>
       `;
     }).join('');
@@ -371,7 +390,7 @@ function hydrateAbout(about) {
   const profileEl = section.querySelector('.about-profile');
   if (profileEl && Array.isArray(about.paragraphs)) {
     profileEl.innerHTML = about.paragraphs.map(p => `
-      <p class="profile-text">${p.text}</p>
+      <p class="profile-text">${escapeHtml(p.text)}</p>
     `).join('');
   }
 
@@ -379,8 +398,8 @@ function hydrateAbout(about) {
   if (dossierBody && Array.isArray(about.dossier)) {
     dossierBody.innerHTML = about.dossier.map(f => `
       <div class="dossier-field">
-        <span class="field-label">${f.label}</span>
-        <span class="field-value ${f.is_accent ? 'accent' : ''}">${f.value}</span>
+        <span class="field-label">${escapeHtml(f.label)}</span>
+        <span class="field-value ${f.is_accent ? 'accent' : ''}">${escapeHtml(f.value)}</span>
       </div>
     `).join('');
   }
@@ -389,15 +408,15 @@ function hydrateAbout(about) {
   if (timeline && Array.isArray(about.education)) {
     timeline.innerHTML = about.education.map(edu => `
       <div class="timeline-item">
-        <div class="timeline-marker ${edu.status_type || 'completed'}"></div>
+        <div class="timeline-marker ${escapeHtml(edu.status_type || 'completed')}"></div>
         <div class="timeline-content">
           <div class="timeline-status mono">
-            <span class="status-badge ${edu.status_type || 'completed'}">${edu.status || 'COMPLETED'}</span>
+            <span class="status-badge ${escapeHtml(edu.status_type || 'completed')}">${escapeHtml(edu.status || 'COMPLETED')}</span>
             ${edu.has_pulse ? '<span class="pulse-dot"></span>' : ''}
           </div>
-          <h4 class="timeline-title">${edu.title}</h4>
-          <p class="timeline-detail mono">${edu.detail}</p>
-          <p class="timeline-description">${edu.description}</p>
+          <h4 class="timeline-title">${escapeHtml(edu.title)}</h4>
+          <p class="timeline-detail mono">${escapeHtml(edu.detail)}</p>
+          <p class="timeline-description">${escapeHtml(edu.description)}</p>
         </div>
       </div>
     `).join('');
@@ -420,13 +439,13 @@ function hydrateSkills(skills) {
   const indexContainer = section.querySelector('.skills-index');
   if (indexContainer && Array.isArray(skills.categories)) {
     indexContainer.innerHTML = skills.categories.map(cat => `
-      <div class="skill-category" data-category="${cat.slug || 'custom'}">
+      <div class="skill-category" data-category="${escapeHtml(cat.slug || 'custom')}">
         <div class="skill-category-header">
-          <span class="skill-category-number mono">${cat.number}</span>
-          <h3 class="skill-category-title mono">${cat.title}</h3>
+          <span class="skill-category-number mono">${escapeHtml(cat.number)}</span>
+          <h3 class="skill-category-title mono">${escapeHtml(cat.title)}</h3>
         </div>
         <div class="skill-tags">
-          ${(cat.skills || []).map(s => `<span class="skill-tag mono">${s}</span>`).join('')}
+          ${(cat.skills || []).map(s => `<span class="skill-tag mono">${escapeHtml(s)}</span>`).join('')}
         </div>
       </div>
     `).join('');
@@ -448,28 +467,28 @@ function hydrateProjects(projects) {
     grid.innerHTML = projects.items.map(p => `
       <div class="project-entry">
         <div class="project-entry-header">
-          <span class="project-case-id mono">${p.case_id || 'CASE-001'}</span>
-          <span class="project-status ${p.status_class || 'active'} mono">${p.status || 'ACTIVE'}</span>
+          <span class="project-case-id mono">${escapeHtml(p.case_id || 'CASE-001')}</span>
+          <span class="project-status ${escapeHtml(p.status_class || 'active')} mono">${escapeHtml(p.status || 'ACTIVE')}</span>
         </div>
         <div class="project-entry-body">
           <div class="project-info">
-            <h3 class="project-title">${p.title}</h3>
-            <p class="project-description">${p.description}</p>
-            ${p.approach ? `<p class="project-approach mono">Approach: ${p.approach}</p>` : ''}
+            <h3 class="project-title">${escapeHtml(p.title)}</h3>
+            <p class="project-description">${escapeHtml(p.description)}</p>
+            ${p.approach ? `<p class="project-approach mono">Approach: ${escapeHtml(p.approach)}</p>` : ''}
           </div>
           ${p.image_url ? `
             <div class="project-image-wrapper">
-              <img src="${p.image_url}" alt="${p.title}" class="project-image" loading="lazy" />
+              <img src="${sanitizeUrl(p.image_url)}" alt="${escapeHtml(p.title)}" class="project-image" loading="lazy" />
             </div>
           ` : ''}
           <div class="project-meta">
             <span class="project-meta-label mono">Technologies</span>
             <div class="project-tags">
-              ${(p.tags || []).map(t => `<span class="project-tag mono">${t}</span>`).join('')}
+              ${(p.tags || []).map(t => `<span class="project-tag mono">${escapeHtml(t)}</span>`).join('')}
             </div>
             ${(p.links || []).map(l => `
-              <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="project-link mono">
-                ${l.title} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <a href="${sanitizeUrl(l.url)}" target="_blank" rel="noopener noreferrer" class="project-link mono">
+                ${escapeHtml(l.title)} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
             `).join('')}
           </div>
@@ -492,27 +511,27 @@ function hydrateWriteups(writeups) {
   const list = section.querySelector('.writeups-list');
   if (list && Array.isArray(writeups.items)) {
     list.innerHTML = writeups.items.map(w => {
-      const primaryUrl = (w.links && w.links[0]?.url) || '#';
-      const readLabel = (w.links && w.links[0]?.title) || 'Read';
+      const primaryUrl = sanitizeUrl((w.links && w.links[0]?.url) || '#');
+      const readLabel = escapeHtml((w.links && w.links[0]?.title) || 'Read');
       return `
         <a href="${primaryUrl}" class="writeup-entry" target="_blank" rel="noopener noreferrer">
-          <span class="writeup-entry-number">${w.number || '01'}</span>
+          <span class="writeup-entry-number">${escapeHtml(w.number || '01')}</span>
           <div class="writeup-entry-content">
             <div class="writeup-meta mono">
-              <span class="writeup-date">${w.date || '2025'}</span>
-              <span class="writeup-difficulty ${w.difficulty_class || 'easy'}">${w.difficulty || 'Easy'}</span>
+              <span class="writeup-date">${escapeHtml(w.date || '2025')}</span>
+              <span class="writeup-difficulty ${escapeHtml(w.difficulty_class || 'easy')}">${escapeHtml(w.difficulty || 'Easy')}</span>
             </div>
-            <h3 class="writeup-title">${w.title}</h3>
-            <p class="writeup-excerpt">${w.excerpt}</p>
+            <h3 class="writeup-title">${escapeHtml(w.title)}</h3>
+            <p class="writeup-excerpt">${escapeHtml(w.excerpt)}</p>
           </div>
           ${w.cover_image ? `
             <div class="writeup-cover-wrapper">
-              <img src="${w.cover_image}" alt="${w.title}" class="writeup-cover" loading="lazy" />
+              <img src="${sanitizeUrl(w.cover_image)}" alt="${escapeHtml(w.title)}" class="writeup-cover" loading="lazy" />
             </div>
           ` : ''}
           <div class="writeup-entry-tags">
             <div class="writeup-tags">
-              ${(w.tags || []).map(t => `<span class="writeup-tag mono">${t}</span>`).join('')}
+              ${(w.tags || []).map(t => `<span class="writeup-tag mono">${escapeHtml(t)}</span>`).join('')}
             </div>
             <span class="writeup-read mono">${readLabel} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
           </div>
@@ -540,7 +559,7 @@ function hydrateArchives(archives) {
   archives.items.forEach(item => {
     const yr = String(item.year || '2025');
     if (!yearsMap[yr]) yearsMap[yr] = [];
-    yearsMap[yr].append ? yearsMap[yr].append(item) : yearsMap[yr].push(item);
+    yearsMap[yr].push(item);
   });
 
   const sortedYears = Object.keys(yearsMap).sort((a, b) => b.localeCompare(a));
@@ -548,20 +567,21 @@ function hydrateArchives(archives) {
   container.innerHTML = sortedYears.map(yr => {
     const entries = yearsMap[yr];
     const countText = entries.length === 1 ? '1 entry' : `${entries.length} entries`;
+
     return `
       <div class="archive-year">
         <h3 class="archive-year-title">
-          <span class="archive-year-num">${yr}</span>
+          <span class="archive-year-num">${escapeHtml(yr)}</span>
           <span class="archive-year-line"></span>
-          <span class="archive-year-count mono">${countText}</span>
+          <span class="archive-year-count mono">${escapeHtml(countText)}</span>
         </h3>
         <div class="archive-entries">
           ${entries.map(e => `
             <div class="archive-entry">
-              <span class="archive-date mono">${e.date}</span>
+              <span class="archive-date mono">${escapeHtml(e.date)}</span>
               <div class="archive-info">
-                <span class="archive-type ${e.type_class || 'writeup'} mono">${e.type || 'WRITEUP'}</span>
-                <h4 class="archive-title">${e.title}</h4>
+                <span class="archive-type ${escapeHtml(e.type_class || 'writeup')} mono">${escapeHtml(e.type || 'WRITEUP')}</span>
+                <h4 class="archive-title">${escapeHtml(e.title)}</h4>
               </div>
             </div>
           `).join('')}
