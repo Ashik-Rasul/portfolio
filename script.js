@@ -279,7 +279,9 @@ function initCurrentYear() {
 async function loadDynamicPortfolioContent() {
   const fetchJson = async (path) => {
     try {
-      const res = await fetch(path, { cache: 'no-store' });
+      // Add cache buster timestamp so local edits reload instantly
+      const url = path.includes('?') ? `${path}&v=${Date.now()}` : `${path}?v=${Date.now()}`;
+      const res = await fetch(url, { cache: 'no-store' });
       return res.ok ? await res.json() : null;
     } catch (e) {
       return null;
