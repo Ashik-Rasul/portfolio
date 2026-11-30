@@ -20,6 +20,28 @@
           "url": "https://medium.com/@ashikrasul888/my-brain-is-a-spider-web-8e11583ce0e0?sharedUserId=ashikrasul888"
         }
       ]
+    },
+    {
+      "id": "w-1796042831106",
+      "number": "02",
+      "date": "2026",
+      "difficulty": "Easy",
+      "difficulty_class": "easy",
+      "title": "Kerberos Authentication",
+      "excerpt": "Explaining Kerberos authentication in detail",
+      "cover_image": "uploads/logg_1796042890.png",
+      "tags": [
+        "kerberos authentication",
+        "active directory",
+        "Key Distribution Center",
+        "Ticket-Granting Server"
+      ],
+      "links": [
+        {
+          "title": "Read",
+          "url": "https://medium.com/@ashikrasul888/kerberos-authentication-6d51e0a6c771?sharedUserId=ashikrasul888"
+        }
+      ]
     }
   ]
 }
