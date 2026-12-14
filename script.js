@@ -521,7 +521,7 @@ function hydrateWriteups(writeups) {
   const headerEl = section.querySelector('.section-header');
   if (headerEl && !headerEl.querySelector('.section-all-link')) {
     const allLink = document.createElement('a');
-    allLink.href = 'blog/writeups/index.html';
+    allLink.href = 'blog/index.html';
     allLink.className = 'section-all-link mono';
     allLink.innerHTML = 'All Writeups &rarr;';
     headerEl.appendChild(allLink);

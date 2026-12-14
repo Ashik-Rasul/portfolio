@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Security Blog &amp; Writeups | Ashik Rasul</title>
-  <meta name="description" content="Cybersecurity writeups, walkthroughs, and research notes by Ashik Rasul.">
+  <title>Blog &amp; Writeups | Ashik Rasul</title>
+  <meta name="description" content="All CTF writeups and technical notes by Ashik Rasul.">
   <meta name="author" content="Ashik Rasul">
   <link rel="icon" type="image/x-icon" href="../favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png">
@@ -43,10 +43,12 @@
         <span class="hamburger-line"></span>
       </button>
       <ul id="nav-menu" class="nav-menu">
-        <li><a href="../index.html#home" class="nav-link mono">Portfolio</a></li>
+        <li><a href="../index.html#home" class="nav-link mono">Home</a></li>
+        <li><a href="../index.html#about" class="nav-link mono">About</a></li>
+        <li><a href="../index.html#skills" class="nav-link mono">Skills</a></li>
         <li><a href="../index.html#projects" class="nav-link mono">Projects</a></li>
+        <li><a href="../index.html#ctf-writeups" class="nav-link mono">Writeups</a></li>
         <li><a href="../blog/index.html" class="nav-link mono active">Blog</a></li>
-        <li><a href="../blog/writeups/index.html" class="nav-link mono">Writeups</a></li>
         <li><a href="../index.html#archives" class="nav-link mono">Archives</a></li>
       </ul>
       <div class="nav-social">
@@ -71,63 +73,36 @@
         <div class="blog-kicker">
           <span>Field Notes &amp; Technical Knowledge Base</span>
         </div>
-        <h1 class="blog-page-title">Security Blog &amp; Writeups</h1>
-        <p class="blog-page-subtitle">Documenting hands-on penetration testing walkthroughs, Active Directory internals, exploit mechanics, and practical defensive insights.</p>
-        <div class="blog-hero-stats">
-          <div class="blog-stat">
-            <span class="blog-stat-val">3</span>
-            <span class="blog-stat-lbl">Published Entries</span>
-          </div>
-          <div class="blog-stat">
-            <span class="blog-stat-val">1</span>
-            <span class="blog-stat-lbl">Platforms &amp; Domains</span>
-          </div>
-          <div class="blog-stat">
-            <span class="blog-stat-val">ash0x</span>
-            <span class="blog-stat-lbl">Author</span>
-          </div>
-        </div>
+        <h1 class="blog-page-title">Blog &amp; CTF Writeups</h1>
+        <p class="blog-page-subtitle">All walkthroughs, writeups, and technical notes. Search across titles, protocols, commands, and CVE tags or filter by platform and difficulty.</p>
       </header>
 
-      <div class="hub-section-title">Knowledge Sections</div>
-      <div class="hub-categories-grid">
-        <a href="writeups/index.html?category=Writeups" class="hub-category-card">
-          <div>
-            <div class="hub-card-top">
-              <div class="hub-card-icon mono">&#9002;_</div>
-              <span class="hub-card-count">3 entries</span>
-            </div>
-            <h2 class="hub-card-title">Writeups</h2>
-            <p class="hub-card-desc">Platform walkthroughs, CTF challenges, Active Directory labs, and step-by-step exploitation notes.</p>
+      <div class="writeups-toolbar">
+        <div class="toolbar-search-row">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="writeup-search-input" class="writeup-search-input" placeholder="Search writeups by title, tag, protocol, or keyword...">
           </div>
-          <span class="hub-card-cta">Explore Writeups &rarr;</span>
-        </a>
-        <a href="writeups/index.html?category=Security%20Research" class="hub-category-card">
-          <div>
-            <div class="hub-card-top">
-              <div class="hub-card-icon mono">&sect;</div>
-              <span class="hub-card-count">0 entries</span>
-            </div>
-            <h2 class="hub-card-title">Security Research</h2>
-            <p class="hub-card-desc">Vulnerability analysis, protocol deep dives, and offensive/defensive tooling investigations.</p>
+        </div>
+        <div class="filter-groups">
+          <div class="filter-group">
+            <span class="filter-group-label">Platform:</span>
+            <button type="button" class="filter-chip active" data-filter-type="platform" data-filter-value="all">All</button> <button type="button" class="filter-chip" data-filter-type="platform" data-filter-value="General">General</button> <button type="button" class="filter-chip" data-filter-type="platform" data-filter-value="tryhackme">tryhackme</button>
           </div>
-          <span class="hub-card-cta">Explore Security Research &rarr;</span>
-        </a>
-        <a href="writeups/index.html?category=Guides" class="hub-category-card">
-          <div>
-            <div class="hub-card-top">
-              <div class="hub-card-icon mono">#</div>
-              <span class="hub-card-count">0 entries</span>
-            </div>
-            <h2 class="hub-card-title">Guides</h2>
-            <p class="hub-card-desc">Practical methodologies, command references, and repeatable security checklists.</p>
+          <div class="filter-group">
+            <span class="filter-group-label">Difficulty:</span>
+            <button type="button" class="filter-chip active" data-filter-type="difficulty" data-filter-value="all">All</button> <button type="button" class="filter-chip" data-filter-type="difficulty" data-filter-value="Easy">Easy</button> <button type="button" class="filter-chip" data-filter-type="difficulty" data-filter-value="Medium">Medium</button> <button type="button" class="filter-chip" data-filter-type="difficulty" data-filter-value="Hard">Hard</button> <button type="button" class="filter-chip" data-filter-type="difficulty" data-filter-value="Insane">Insane</button>
           </div>
-          <span class="hub-card-cta">Explore Guides &rarr;</span>
-        </a>
+          <div class="filter-group">
+            <span class="filter-group-label">Category:</span>
+            <button type="button" class="filter-chip active" data-filter-type="category" data-filter-value="all">All</button> <button type="button" class="filter-chip" data-filter-type="category" data-filter-value="Writeups">Writeups</button>
+          </div>
+        </div>
       </div>
 
-      <div class="hub-section-title">Latest Writeups &amp; Field Notes</div>
-      <div class="writeup-cards-grid">
+      <div id="writeups-results-count" class="writeups-results-meta">Showing 3 of 3 writeups</div>
+
+      <div id="writeup-cards-grid" class="writeup-cards-grid">
         <a href="https://medium.com/@ashikrasul888/my-brain-is-a-spider-web-8e11583ce0e0?sharedUserId=ashikrasul888" class="writeup-card" target="_blank" rel="noopener noreferrer" data-platform="General" data-difficulty="Easy" data-category="Writeups" data-search="My Brain is a Spider Web nothing much General Writeups Easy  Brian">
           <div class="writeup-card-thumb">
             <img src="../uploads/brain_1795804195.png" alt="My Brain is a Spider Web" loading="lazy" />
@@ -193,8 +168,8 @@
         </a>
       </div>
 
-      <div style="margin-top:2.5rem;text-align:center;">
-        <a href="writeups/index.html" class="btn btn-outline mono">Browse Full Writeups Archive &rarr;</a>
+      <div id="writeups-empty-state" class="blog-empty-state" style="display:none;margin-top:1.5rem;">
+        No writeups match your current search or filter criteria.
       </div>
     </div>
   </main>
@@ -210,10 +185,13 @@
         <div class="footer-links">
           <h4 class="footer-heading mono">Navigation</h4>
           <ul>
-            <li><a href="../index.html" class="mono">Portfolio</a></li>
-            <li><a href="../blog/index.html" class="mono">Blog Hub</a></li>
-            <li><a href="../blog/writeups/index.html" class="mono">Writeups</a></li>
+            <li><a href="../index.html#home" class="mono">Home</a></li>
+            <li><a href="../index.html#about" class="mono">About</a></li>
+            <li><a href="../index.html#skills" class="mono">Skills</a></li>
             <li><a href="../index.html#projects" class="mono">Projects</a></li>
+            <li><a href="../index.html#ctf-writeups" class="mono">Writeups</a></li>
+            <li><a href="../blog/index.html" class="mono">Blog</a></li>
+            <li><a href="../index.html#archives" class="mono">Archives</a></li>
           </ul>
         </div>
         <div class="footer-social-section">

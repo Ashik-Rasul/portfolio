@@ -944,19 +944,34 @@
   tab-size: 4;
 }
 
-.terminal-pre .term-prompt-line {
-  color: #f3e9d2;
+.terminal-pre code {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: inherit !important;
+  font-size: inherit !important;
+  border-radius: 0 !important;
 }
 
-.terminal-pre .term-prompt-sigil {
-  color: var(--muted-evidence-amber);
-  font-weight: 600;
-  user-select: none;
-}
+/* Pure foreground color themes per declared code language (zero background highlights) */
+.terminal-pre.lang-bash { color: #c8f0d8; }
+.terminal-pre.lang-python { color: #dcd6f7; }
+.terminal-pre.lang-powershell { color: #cce4ff; }
+.terminal-pre.lang-sql { color: #f5e6c8; }
+.terminal-pre.lang-js { color: #e2e8f0; }
+.terminal-pre.lang-c { color: #e2e8f0; }
+.terminal-pre.lang-json { color: #e8e4d9; }
+.terminal-pre.lang-html { color: #e5e7eb; }
 
-.terminal-pre .term-comment-line {
-  color: #777a70;
-}
+.terminal-pre .tok-kw { color: #c084fc; }
+.terminal-pre .tok-cmd { color: #34d399; }
+.terminal-pre .tok-fn { color: #38bdf8; }
+.terminal-pre .tok-string { color: #86efac; }
+.terminal-pre .tok-flag { color: #fbbf24; }
+.terminal-pre .tok-var { color: #2dd4bf; }
+.terminal-pre .tok-num { color: #fb923c; }
+.terminal-pre .tok-prompt { color: #c49a58; user-select: none; }
+.terminal-pre .tok-comment { color: #6e7368; font-style: italic; }
 
 /* Evidence Image Figure Block */
 .article-figure {
