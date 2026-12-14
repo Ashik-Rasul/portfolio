@@ -531,8 +531,9 @@ function hydrateWriteups(writeups) {
   if (list && Array.isArray(writeups.items)) {
     list.innerHTML = writeups.items.map((w, idx) => {
       const hasBlocks = Array.isArray(w.blocks) && w.blocks.length > 0;
+      const hasMarkdown = typeof w.markdown === 'string' && w.markdown.trim().length > 0;
       const mode = String(w.article_mode || '').toLowerCase();
-      const useInternalPage = mode !== 'external' && (mode === 'page' || hasBlocks);
+      const useInternalPage = mode !== 'external' && (mode === 'page' || hasBlocks || hasMarkdown);
       const slug = writeupSlugify(w.slug || w.title, `writeup-${idx + 1}`);
       const extUrl = sanitizeUrl((w.links && w.links[0]?.url) || '#');
       const primaryUrl = useInternalPage ? `blog/writeups/${slug}/index.html` : (extUrl !== '#' ? extUrl : `blog/writeups/${slug}/index.html`);

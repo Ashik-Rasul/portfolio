@@ -6,12 +6,51 @@
 document.addEventListener('DOMContentLoaded', () => {
   initBlogNavbar();
   initBlogScrollProgress();
+  initObsidianHeadingFolding();
   initTerminalCopyButtons();
   initTocScrollSpy();
   initMobileTocToggle();
   initImageLightbox();
   initWriteupsArchiveFilters();
 });
+
+function expandAncestorsForElement(el) {
+  let parent = el ? el.parentElement : null;
+  while (parent) {
+    if (parent.classList && parent.classList.contains('obs-section') && parent.classList.contains('collapsed')) {
+      parent.classList.remove('collapsed');
+      const btn = parent.querySelector(':scope > .obs-heading-row > .obs-fold-btn');
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+    }
+    parent = parent.parentElement;
+  }
+}
+
+function initObsidianHeadingFolding() {
+  document.querySelectorAll('.obs-fold-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sec = btn.closest('.obs-section');
+      if (!sec) return;
+      const isCollapsed = sec.classList.toggle('collapsed');
+      btn.setAttribute('aria-expanded', String(!isCollapsed));
+    });
+  });
+
+  const foldAllBtn = document.getElementById('obs-collapse-all-btn');
+  if (foldAllBtn) {
+    foldAllBtn.addEventListener('click', () => {
+      const sections = document.querySelectorAll('.obs-section');
+      const shouldCollapse = foldAllBtn.getAttribute('data-state') !== 'collapsed';
+      sections.forEach(sec => {
+        sec.classList.toggle('collapsed', shouldCollapse);
+        const btn = sec.querySelector(':scope > .obs-heading-row > .obs-fold-btn');
+        if (btn) btn.setAttribute('aria-expanded', String(!shouldCollapse));
+      });
+      foldAllBtn.setAttribute('data-state', shouldCollapse ? 'collapsed' : 'expanded');
+      foldAllBtn.textContent = shouldCollapse ? 'Expand All' : 'Collapse All';
+    });
+  }
+}
 
 function initBlogNavbar() {
   const navbar = document.getElementById('navbar');
@@ -103,9 +142,11 @@ function initTocScrollSpy() {
 
   function updateActiveHeading() {
     const offset = 130;
-    let active = headings[0];
+    const visibleHeadings = headings.filter(item => item.el.offsetParent !== null);
+    if (!visibleHeadings.length) return;
+    let active = visibleHeadings[0];
 
-    for (const item of headings) {
+    for (const item of visibleHeadings) {
       const rect = item.el.getBoundingClientRect();
       if (rect.top <= offset) {
         active = item;
@@ -116,7 +157,7 @@ function initTocScrollSpy() {
 
     // Highlight last section if scrolled to very bottom
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 16) {
-      active = headings[headings.length - 1];
+      active = visibleHeadings[visibleHeadings.length - 1];
     }
 
     tocLinks.forEach(l => l.classList.remove('active'));
@@ -129,9 +170,11 @@ function initTocScrollSpy() {
       const target = id ? document.getElementById(id) : null;
       if (target) {
         e.preventDefault();
+        expandAncestorsForElement(target);
         const y = target.getBoundingClientRect().top + window.scrollY - 82;
         window.scrollTo({ top: y, behavior: 'smooth' });
         history.replaceState(null, '', `#${id}`);
+        updateActiveHeading();
       }
     });
   });

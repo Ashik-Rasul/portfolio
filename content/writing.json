@@ -44,57 +44,33 @@
       ]
     },
     {
-      "id": "w-1797260933381",
-      "slug": "ass",
+      "id": "w-1797263894370",
+      "slug": "kerblexx",
       "number": "03",
       "date": "2026",
       "category": "Writeups",
-      "platform": "Hack The Box",
+      "platform": "tryhackme",
       "difficulty": "Easy",
       "difficulty_class": "easy",
       "os": "Linux",
       "article_mode": "page",
-      "title": "ass",
-      "excerpt": "assa",
+      "title": "Kerblexx",
+      "excerpt": "aefaefeaf",
       "cover_image": "",
-      "tags": [],
+      "tags": [
+        "af",
+        "df",
+        "df d",
+        "fadaef",
+        "e fa"
+      ],
       "links": [
         {
           "title": "Read",
           "url": "#"
         }
       ],
-      "blocks": [
-        {
-          "id": "blk-1797260885437-ahuc",
-          "type": "heading",
-          "level": "h2",
-          "text": "AS!"
-        },
-        {
-          "id": "blk-1797260890492-i1ng",
-          "type": "text",
-          "text": "This is your first step into the world of cybersecurity. The course introduces key concepts like the CIA triad, offensive vs defensive security, common cybersecurity tools, vulnerabilities, exploits, threats, malware, cryptography, security frameworks, and more.\n\n\nPractical Security Fundamentals\n"
-        },
-        {
-          "id": "blk-1797260898636-8lwa",
-          "type": "terminal",
-          "title": "bash",
-          "lang": "bash",
-          "code": "WITH ValidOrders AS (\n    -- Step 1: Filter out canceled/refunded orders and normalize dates\n    SELECT \n        o.order_id,\n        o.customer_id,\n        o.order_date,\n        DATE_TRUNC('month', o.order_date) AS order_month,\n        o.shipping_country,\n        o.discount_amount\n    FROM orders o\n    WHERE o.status IN ('completed', 'shipped')\n      AND o.order_date >= CURRENT_DATE - INTERVAL '2 years'\n),\n\nOrderLineTotals AS (\n    -- Step 2: Calculate net revenue and item counts per order\n    SELECT \n        vo.order_id,\n        vo.customer_id,\n        vo.order_date,\n        vo.order_month,\n        vo.shipping_country,\n        COUNT(oi.product_id) AS total_items,\n        SUM(oi.quantity * oi.unit_price) - COALESCE(vo.discount_amount, 0) AS net_revenue\n    FROM ValidOrders vo\n    INNER JOIN order_items oi \n        ON vo.order_id = oi.order_id\n    GROUP BY \n        vo.order_id, vo.customer_id, vo.order_date, \n        vo.order_month, vo.shipping_country, vo.discount_amount\n),\n\nCustomerMetrics AS (\n    -- Step 3: Aggregate metrics per customer and rank them within their country\n    SELECT \n        c.customer_id,\n        CONCAT(c.first_name, ' ', c.last_name) AS customer_name,\n        c.email,\n        c.signup_date,\n        olt.shipping_country,\n        COUNT(olt.order_id) AS total_orders,\n        SUM(olt.total_items) AS lifetime_items_bought,\n        ROUND(SUM(olt.net_revenue), 2) AS lifetime_value,\n        ROUND(AVG(olt.net_revenue), 2) AS avg_order_value,\n        MIN(olt.order_date) AS first_order_date,\n        MAX(olt.order_date) AS last_order_date,\n        RANK() OVER (\n            PARTITION BY olt.shipping_country \n            ORDER BY SUM(olt.net_revenue) DESC\n        ) AS country_revenue_rank\n    FROM customers c\n    INNER JOIN OrderLineTotals olt \n        ON c.customer_id = olt.customer_id\n    GROUP BY \n        c.customer_id, c.first_name, c.last_name, \n        c.email, c.signup_date, olt.shipping_country\n),\n\nCategoryPreferences AS (\n    -- Step 4: Identify each customer's most purchased product category\n    SELECT DISTINCT ON (vo.customer_id)\n        vo.customer_id,\n        p.category_name AS favorite_category,\n        SUM(oi.quantity) AS category_units\n    FROM ValidOrders vo\n    JOIN order_items oi ON vo.order_id = oi.order_id\n    JOIN products p ON oi.product_id = p.product_id\n    GROUP BY vo.customer_id, p.category_name\n    ORDER BY vo.customer_id, category_units DESC\n)\n\n-- Step 5: Final combined output with customer segmentation\nSELECT \n    cm.customer_id,\n    cm.customer_name,\n    cm.email,\n    cm.shipping_country,\n    cm.country_revenue_rank,\n    cm.total_orders,\n    cm.lifetime_items_bought,\n    cm.lifetime_value,\n    cm.avg_order_value,\n    cp.favorite_category,\n    EXTRACT(DAY FROM (CURRENT_DATE - cm.last_order_date)) AS days_since_last_order,\n    CASE \n        WHEN cm.lifetime_value >= 1000 AND cm.total_orders >= 5 THEN 'VIP'\n        WHEN cm.lifetime_value >= 500 OR cm.total_orders >= 3 THEN 'Loyal'\n        WHEN EXTRACT(DAY FROM (CURRENT_DATE - cm.last_order_date)) > 180 THEN 'At Risk'\n        ELSE 'Standard'\n    END AS customer_segment\nFROM CustomerMetrics cm\nLEFT JOIN CategoryPreferences cp \n    ON cm.customer_id = cp.customer_id\nWHERE cm.lifetime_value > 0\nORDER BY cm.lifetime_value DESC, cm.total_orders DESC\nLIMIT 500;\n"
-        },
-        {
-          "id": "blk-1797260916005-r8ye",
-          "type": "heading",
-          "level": "h2",
-          "text": "DS@"
-        },
-        {
-          "id": "blk-1797260922484-mbiq",
-          "type": "text",
-          "text": "This is your first step into the world of cybersecurity. The course introduces key concepts like the CIA triad, offensive vs defensive security, common cybersecurity tools, vulnerabilities, exploits, threats, malware, cryptography, security frameworks, and more."
-        }
-      ]
+      "markdown": "# Why Am I Writing This?\n\nSo, I\u2019m currently learning Active Directory, and one of the fundamental things I\u2019ve been trying to understand properly is authentication.\n\nWhile exploring AD, I kept coming across Kerberos. Almost every domain authentication scenario involves it in some way. Whether it\u2019s accessing a shared folder, communicating with a domain service, or authenticating to a remote system, Kerberos is something you really need to understand.\n\nNaturally, I went searching online.\n\nAnd that\u2019s where things got interesting.\n\nOne article explains Kerberos at a basic level. Another jumps straight into encryption keys. Some explain the TGT but barely touch the Service Ticket. And then there are AI explanations that somehow manage to explain the same process in five completely different ways. honestly Confuesedd.\n\n![image](uploads/image_1797263280.png)\nI wasn\u2019t looking for another definition of Kerberos. I wanted to understand the actual authentication flow:\n\nWhat happens when a client requests a resource?\nWhy does it need a TGT?\nWhy isn\u2019t the TGT enough to access a file server?\nWhat exactly happens inside the KDC?\nWho encrypts which ticket, and with whose secret key?\nHow does the file server verify the client?\nAnd why does successful authentication not automatically mean access is granted?\nSo, I decided to put everything together in one place.\n\nThis blog is my attempt to understand Kerberos properly, using references from technical articles, documentation, and AI-assisted explanations, while organizing the complete process in my own words.\n\nI\u2019m using one practical scenario throughout, from the initial request to the final moment when the file server grants access.\n\nNo skipping important steps. No magically appearing tickets. We\u2019re going through the entire process.\n\nLet\u2019s see what happens behind the scenes.\n\nOur Scenario\nBefore jumping into the authentication process, let\u2019s establish our environment.\n\n\n![image](uploads/image_1797263351.png)\n\n\nOur objective: am (user: ashik), logged into ASH-PC, wants to access \\\\FILE01\\Shared.\n\nSimple enough, right?\n\nWell, the user just wants a folder. Kerberos is about to introduce multiple requests, encrypted tickets, session keys, and a whole authentication process.\n\nLet\u2019s get into it.\n\n![image](uploads/image_1797263360.png)\n\n#Phase 1 \u2014 The Initial Request\n# Step 1: User Requests Access to a Shared File\nThe user logs into ASH-PC using their domain credentials.\n\nAfter logging in, they want to access:\n\n\\\\FILE01\\Shared\n\nThe client needs to authenticate to the file server before accessing the shared resource.\n\nNow, here\u2019s the interesting part.\n\nThe client doesn\u2019t simply send the user\u2019s password to FILE01 and ask, \u201cHey, can I come in?\u201d\n\nThat\u2019s not how we want authentication working on a domain network.\n\nInstead, Windows uses Kerberos, which relies on tickets issued by a trusted authority called the Key Distribution Center (KDC).\n\nBefore we continue, let\u2019s meet the important components.\n\n# Meet the players\nKDC (Key Distribution Center): The authentication authority running on the Domain Controller.\nAS (Authentication Service): Handles initial authentication and issues Ticket-Granting Tickets.\nTGS (Ticket-Granting Service): Issues service tickets for individual services.\nkrbtgt: A special Active Directory account whose secret key protects TGTs.\nOne important thing: AS and TGS aren\u2019t two separate servers. They are logical services operating as part of the KDC on DC01.\n\nRemember these names. You\u2019ll be seeing them quite a lot.\n\n![image](uploads/image_1797263502.png)\n# Phase 2 \u2014 Initial Authentication with the KDC\n# Step 2: Client Sends AS-REQ\nAS-REQ \u2014 Authentication Service Request\n\nThe client needs to prove its identity to the KDC.\n\nThe user has already entered their username and password during login.\n\nWindows derives a cryptographic key from the user\u2019s password. The exact key derivation depends on the Kerberos encryption type.\n\nNow comes the first interesting security mechanism: Pre-authentication.\n\n# What is Pre-authentication Data?\nWith Kerberos pre-authentication enabled, the client generates a timestamp and encrypts it using a cryptographic key derived from the user\u2019s password.\n\nThis encrypted timestamp is included in the AS-REQ.\n\nNow, why are we encrypting a timestamp?\n\nIsn\u2019t sending a username enough?\n\nOf course not. Anyone could potentially send a request containing someone else\u2019s username.\n\nThe KD needs evidence that the requester actually possesses the user\u2019s secret key.\n\nHere\u2019s how it works:\n\n1. The client generates a timestamp.\n2. It encrypts that timestamp using the user\u2019s Kerberos key(An key that is derived from actual password).\n3. It includes the encrypted timestamp in the AS-REQ.\n4. The KDC retrieves the corresponding user\u2019s key from Active Directory.\n5. The KDC decrypts the timestamp and verifies it.\n6. It checks whether the timestamp is within the allowed clock-skew window.\n\nIf the timestamp is valid, the KDC has evidence that the requester possesses the correct cryptographic key.\n\nThe timestamp also helps prevent replay attacks because an old captured authentication request should not remain valid indefinitely.\n\nThink about it: The client isn\u2019t revealing its password. It\u2019s demonstrating that it knows the secret required to produce valid pre-authentication data.\n\nPretty clever.\n"
     }
   ]
 }

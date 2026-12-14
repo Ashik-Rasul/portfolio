@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kerblexx | Ashik Rasul</title>
+  <meta name="description" content="aefaefeaf">
+  <meta name="author" content="Ashik Rasul">
+  <link rel="icon" type="image/x-icon" href="../../../favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="../../../blog/blog.css">
+</head>
+<body>
+  <svg id="forensic-grid-bg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <defs>
+      <pattern id="smallGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#393A34" stroke-width="0.5"/>
+      </pattern>
+      <pattern id="largeGrid" width="200" height="200" patternUnits="userSpaceOnUse">
+        <rect width="200" height="200" fill="url(#smallGrid)"/>
+        <path d="M 200 0 L 0 0 0 200" fill="none" stroke="#393A34" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#largeGrid)"/>
+  </svg>
+
+  <div class="scroll-progress" id="scroll-progress" role="progressbar" aria-label="Reading progress"></div>
+
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="../../../index.html" class="nav-logo">
+        <span class="nav-logo-mark mono">AR</span>
+        <span class="nav-logo-dot">.</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="../../../index.html#home" class="nav-link mono">Portfolio</a></li>
+        <li><a href="../../../index.html#projects" class="nav-link mono">Projects</a></li>
+        <li><a href="../../../blog/index.html" class="nav-link mono">Blog</a></li>
+        <li><a href="../../../blog/writeups/index.html" class="nav-link mono active">Writeups</a></li>
+        <li><a href="../../../index.html#archives" class="nav-link mono">Archives</a></li>
+      </ul>
+      <div class="nav-social">
+        <a href="https://github.com/Ashik-Rasul" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/ashik-rasul8ash0x" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+  <!-- GENERATED_WRITEUP_PAGE -->
+  <main class="blog-main">
+    <div class="blog-container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../../../index.html">Home</a>
+        <span class="crumb-sep">/</span>
+        <a href="../../index.html">Blog</a>
+        <span class="crumb-sep">/</span>
+        <a href="../index.html">Writeups</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-current">Kerblexx</span>
+      </nav>
+
+      <div class="article-layout">
+        <article class="article-main">
+          <header class="article-header">
+            <div class="article-meta-top">
+              <span class="meta-pill platform">tryhackme</span>
+              <span class="meta-pill">Writeups</span>
+              <span class="meta-pill diff-easy">Easy</span>
+              <span class="meta-pill">Linux</span>
+              <span class="article-date-read">2026 &middot; 5 min read</span>
+            </div>
+            <h1 class="article-title">Kerblexx</h1>
+            <p class="article-excerpt">aefaefeaf</p>
+            <div class="article-tags-row">
+              <div class="writeup-tags" style="justify-content:flex-start;">
+                <span class="writeup-tag mono">af</span><span class="writeup-tag mono">df</span><span class="writeup-tag mono">df d</span><span class="writeup-tag mono">fadaef</span><span class="writeup-tag mono">e fa</span>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <button type="button" id="obs-collapse-all-btn" class="obs-fold-all-btn mono" data-state="expanded">Collapse All</button>
+                
+              </div>
+            </div>
+          </header>
+
+          <div class="article-body obsidian-prose">
+<section class="obs-section obs-lvl-1" data-level="1">
+<div class="obs-heading-row obs-row-h1"><button type="button" class="obs-fold-btn" aria-expanded="true" title="Collapse / expand section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button><h1 id="why-am-i-writing-this" class="obs-heading obs-h1"><span>Why Am I Writing This?</span><a href="#why-am-i-writing-this" class="heading-anchor" aria-label="Link to section">#</a></h1></div><div class="obs-section-body">
+<p class="obs-p">So, I’m currently learning Active Directory, and one of the fundamental things I’ve been trying to understand properly is authentication.</p>
+<p class="obs-p">While exploring AD, I kept coming across Kerberos. Almost every domain authentication scenario involves it in some way. Whether it’s accessing a shared folder, communicating with a domain service, or authenticating to a remote system, Kerberos is something you really need to understand.</p>
+<p class="obs-p">Naturally, I went searching online.</p>
+<p class="obs-p">And that’s where things got interesting.</p>
+<p class="obs-p">One article explains Kerberos at a basic level. Another jumps straight into encryption keys. Some explain the TGT but barely touch the Service Ticket. And then there are AI explanations that somehow manage to explain the same process in five completely different ways. honestly Confuesedd.</p>
+<figure class="article-figure">
+  <div class="article-figure-img-wrap">
+    <img src="../../../uploads/image_1797263280.png" alt="image" loading="lazy" />
+  </div>
+  <figcaption class="article-figcaption">
+    <span class="article-figcaption-text">image</span>
+    <span class="article-zoom-hint">Click to zoom</span>
+  </figcaption>
+</figure>
+<p class="obs-p">I wasn’t looking for another definition of Kerberos. I wanted to understand the actual authentication flow:</p>
+<p class="obs-p">What happens when a client requests a resource? Why does it need a TGT? Why isn’t the TGT enough to access a file server? What exactly happens inside the KDC? Who encrypts which ticket, and with whose secret key? How does the file server verify the client? And why does successful authentication not automatically mean access is granted? So, I decided to put everything together in one place.</p>
+<p class="obs-p">This blog is my attempt to understand Kerberos properly, using references from technical articles, documentation, and AI-assisted explanations, while organizing the complete process in my own words.</p>
+<p class="obs-p">I’m using one practical scenario throughout, from the initial request to the final moment when the file server grants access.</p>
+<p class="obs-p">No skipping important steps. No magically appearing tickets. We’re going through the entire process.</p>
+<p class="obs-p">Let’s see what happens behind the scenes.</p>
+<p class="obs-p">Our Scenario Before jumping into the authentication process, let’s establish our environment.</p>
+<figure class="article-figure">
+  <div class="article-figure-img-wrap">
+    <img src="../../../uploads/image_1797263351.png" alt="image" loading="lazy" />
+  </div>
+  <figcaption class="article-figcaption">
+    <span class="article-figcaption-text">image</span>
+    <span class="article-zoom-hint">Click to zoom</span>
+  </figcaption>
+</figure>
+<p class="obs-p">Our objective: am (user: ashik), logged into ASH-PC, wants to access \\FILE01\Shared.</p>
+<p class="obs-p">Simple enough, right?</p>
+<p class="obs-p">Well, the user just wants a folder. Kerberos is about to introduce multiple requests, encrypted tickets, session keys, and a whole authentication process.</p>
+<p class="obs-p">Let’s get into it.</p>
+<figure class="article-figure">
+  <div class="article-figure-img-wrap">
+    <img src="../../../uploads/image_1797263360.png" alt="image" loading="lazy" />
+  </div>
+  <figcaption class="article-figcaption">
+    <span class="article-figcaption-text">image</span>
+    <span class="article-zoom-hint">Click to zoom</span>
+  </figcaption>
+</figure>
+<p class="obs-p"><span class="obs-inline-tag">#Phase</span> 1 — The Initial Request</p>
+</div></section>
+<section class="obs-section obs-lvl-1" data-level="1">
+<div class="obs-heading-row obs-row-h1"><button type="button" class="obs-fold-btn" aria-expanded="true" title="Collapse / expand section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button><h1 id="step-1-user-requests-access-to-a-shared-file" class="obs-heading obs-h1"><span>Step 1: User Requests Access to a Shared File</span><a href="#step-1-user-requests-access-to-a-shared-file" class="heading-anchor" aria-label="Link to section">#</a></h1></div><div class="obs-section-body">
+<p class="obs-p">The user logs into ASH-PC using their domain credentials.</p>
+<p class="obs-p">After logging in, they want to access:</p>
+<p class="obs-p">\\FILE01\Shared</p>
+<p class="obs-p">The client needs to authenticate to the file server before accessing the shared resource.</p>
+<p class="obs-p">Now, here’s the interesting part.</p>
+<p class="obs-p">The client doesn’t simply send the user’s password to FILE01 and ask, “Hey, can I come in?”</p>
+<p class="obs-p">That’s not how we want authentication working on a domain network.</p>
+<p class="obs-p">Instead, Windows uses Kerberos, which relies on tickets issued by a trusted authority called the Key Distribution Center (KDC).</p>
+<p class="obs-p">Before we continue, let’s meet the important components.</p>
+</div></section>
+<section class="obs-section obs-lvl-1" data-level="1">
+<div class="obs-heading-row obs-row-h1"><button type="button" class="obs-fold-btn" aria-expanded="true" title="Collapse / expand section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button><h1 id="meet-the-players" class="obs-heading obs-h1"><span>Meet the players</span><a href="#meet-the-players" class="heading-anchor" aria-label="Link to section">#</a></h1></div><div class="obs-section-body">
+<p class="obs-p">KDC (Key Distribution Center): The authentication authority running on the Domain Controller. AS (Authentication Service): Handles initial authentication and issues Ticket-Granting Tickets. TGS (Ticket-Granting Service): Issues service tickets for individual services. krbtgt: A special Active Directory account whose secret key protects TGTs. One important thing: AS and TGS aren’t two separate servers. They are logical services operating as part of the KDC on DC01.</p>
+<p class="obs-p">Remember these names. You’ll be seeing them quite a lot.</p>
+<figure class="article-figure">
+  <div class="article-figure-img-wrap">
+    <img src="../../../uploads/image_1797263502.png" alt="image" loading="lazy" />
+  </div>
+  <figcaption class="article-figcaption">
+    <span class="article-figcaption-text">image</span>
+    <span class="article-zoom-hint">Click to zoom</span>
+  </figcaption>
+</figure>
+</div></section>
+<section class="obs-section obs-lvl-1" data-level="1">
+<div class="obs-heading-row obs-row-h1"><button type="button" class="obs-fold-btn" aria-expanded="true" title="Collapse / expand section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button><h1 id="phase-2-initial-authentication-with-the-kdc" class="obs-heading obs-h1"><span>Phase 2 — Initial Authentication with the KDC</span><a href="#phase-2-initial-authentication-with-the-kdc" class="heading-anchor" aria-label="Link to section">#</a></h1></div><div class="obs-section-body">
+</div></section>
+<section class="obs-section obs-lvl-1" data-level="1">
+<div class="obs-heading-row obs-row-h1"><button type="button" class="obs-fold-btn" aria-expanded="true" title="Collapse / expand section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button><h1 id="step-2-client-sends-as-req" class="obs-heading obs-h1"><span>Step 2: Client Sends AS-REQ</span><a href="#step-2-client-sends-as-req" class="heading-anchor" aria-label="Link to section">#</a></h1></div><div class="obs-section-body">
+<p class="obs-p">AS-REQ — Authentication Service Request</p>
+<p class="obs-p">The client needs to prove its identity to the KDC.</p>
+<p class="obs-p">The user has already entered their username and password during login.</p>
+<p class="obs-p">Windows derives a cryptographic key from the user’s password. The exact key derivation depends on the Kerberos encryption type.</p>
+<p class="obs-p">Now comes the first interesting security mechanism: Pre-authentication.</p>
+</div></section>
+<section class="obs-section obs-lvl-1" data-level="1">
+<div class="obs-heading-row obs-row-h1"><button type="button" class="obs-fold-btn" aria-expanded="true" title="Collapse / expand section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button><h1 id="what-is-pre-authentication-data" class="obs-heading obs-h1"><span>What is Pre-authentication Data?</span><a href="#what-is-pre-authentication-data" class="heading-anchor" aria-label="Link to section">#</a></h1></div><div class="obs-section-body">
+<p class="obs-p">With Kerberos pre-authentication enabled, the client generates a timestamp and encrypts it using a cryptographic key derived from the user’s password.</p>
+<p class="obs-p">This encrypted timestamp is included in the AS-REQ.</p>
+<p class="obs-p">Now, why are we encrypting a timestamp?</p>
+<p class="obs-p">Isn’t sending a username enough?</p>
+<p class="obs-p">Of course not. Anyone could potentially send a request containing someone else’s username.</p>
+<p class="obs-p">The KD needs evidence that the requester actually possesses the user’s secret key.</p>
+<p class="obs-p">Here’s how it works:</p>
+<ol class="obs-list obs-ol">
+<li>The client generates a timestamp.</li>
+<li>It encrypts that timestamp using the user’s Kerberos key(An key that is derived from actual password).</li>
+<li>It includes the encrypted timestamp in the AS-REQ.</li>
+<li>The KDC retrieves the corresponding user’s key from Active Directory.</li>
+<li>The KDC decrypts the timestamp and verifies it.</li>
+<li>It checks whether the timestamp is within the allowed clock-skew window.</li>
+</ol>
+<p class="obs-p">If the timestamp is valid, the KDC has evidence that the requester possesses the correct cryptographic key.</p>
+<p class="obs-p">The timestamp also helps prevent replay attacks because an old captured authentication request should not remain valid indefinitely.</p>
+<p class="obs-p">Think about it: The client isn’t revealing its password. It’s demonstrating that it knows the secret required to produce valid pre-authentication data.</p>
+<p class="obs-p">Pretty clever.</p>
+</div></section>
+          </div>
+
+          <footer class="article-footer-nav">
+            <div class="article-prev-next">
+              <a href="https://medium.com/@ashikrasul888/kerberos-authentication-6d51e0a6c771?sharedUserId=ashikrasul888" class="article-nav-card prev" target="_blank" rel="noopener noreferrer">
+                <span class="article-nav-dir">&larr; Previous Writeup</span>
+                <span class="article-nav-title">Kerberos Authentication</span>
+              </a>
+            </div>
+            <div>
+              <a href="../index.html" class="btn btn-outline mono">&larr; Back to All Writeups</a>
+            </div>
+          </footer>
+        </article>
+
+        <aside class="toc-sidebar" aria-label="Table of contents">
+          <div class="toc-card">
+            <div class="toc-header">
+              <span class="toc-title">On This Page</span>
+              <button type="button" id="toc-toggle-btn" class="toc-toggle-btn" aria-expanded="true">Hide</button>
+            </div>
+            <nav id="toc-nav" class="toc-nav">
+<ul class="toc-tree">
+<li class="toc-item toc-depth-1"><a href="#why-am-i-writing-this" class="toc-link toc-level-1">Why Am I Writing This?</a>
+</li>
+<li class="toc-item toc-depth-1"><a href="#step-1-user-requests-access-to-a-shared-file" class="toc-link toc-level-1">Step 1: User Requests Access to a Shared File</a>
+</li>
+<li class="toc-item toc-depth-1"><a href="#meet-the-players" class="toc-link toc-level-1">Meet the players</a>
+</li>
+<li class="toc-item toc-depth-1"><a href="#phase-2-initial-authentication-with-the-kdc" class="toc-link toc-level-1">Phase 2 — Initial Authentication with the KDC</a>
+</li>
+<li class="toc-item toc-depth-1"><a href="#step-2-client-sends-as-req" class="toc-link toc-level-1">Step 2: Client Sends AS-REQ</a>
+</li>
+<li class="toc-item toc-depth-1"><a href="#what-is-pre-authentication-data" class="toc-link toc-level-1">What is Pre-authentication Data?</a>
+</li>
+</ul>
+            </nav>
+            <div class="toc-footer">
+              <span id="toc-read-percent">0% read</span>
+              <a href="#" class="toc-top-link">&uarr; Top</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="footer-logo mono">
+            <span>AR</span><span class="accent">.</span>
+          </div>
+          <p class="footer-tagline">Cybersecurity Enthusiast &amp; CTF Player</p>
+        </div>
+        <div class="footer-links">
+          <h4 class="footer-heading mono">Navigation</h4>
+          <ul>
+            <li><a href="../../../index.html" class="mono">Portfolio</a></li>
+            <li><a href="../../../blog/index.html" class="mono">Blog Hub</a></li>
+            <li><a href="../../../blog/writeups/index.html" class="mono">Writeups</a></li>
+            <li><a href="../../../index.html#projects" class="mono">Projects</a></li>
+          </ul>
+        </div>
+        <div class="footer-social-section">
+          <h4 class="footer-heading mono">Connect</h4>
+          <div class="footer-social-links">
+            <a href="https://github.com/Ashik-Rasul" target="_blank" rel="noopener noreferrer" class="footer-social-link">
+              <span class="mono">GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/ashik-rasul8ash0x" target="_blank" rel="noopener noreferrer" class="footer-social-link">
+              <span class="mono">LinkedIn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom mono">
+        <p>&copy; <span id="current-year">2026</span> Ashik Rasul. All rights reserved.</p>
+        <p class="footer-made">Obsidian Archive</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="image-lightbox" class="image-lightbox" role="dialog" aria-modal="true" aria-label="Evidence image zoom">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close zoom">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="../../../blog/blog.js"></script>
+</body>
+</html>
