@@ -586,6 +586,26 @@ img, svg {
   margin-left: 0;
 }
 
+.section-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: var(--muted-evidence-amber);
+  border: 1px solid var(--hairline-borders);
+  background-color: var(--graphite-surface);
+  padding: 0.35rem 0.8rem;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.section-all-link:hover {
+  border-color: var(--muted-evidence-amber);
+  background-color: var(--amber-dim);
+}
+
 /* ==========================================================================
    About Section
    ========================================================================== */

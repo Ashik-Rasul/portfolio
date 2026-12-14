@@ -502,6 +502,12 @@ function hydrateProjects(projects) {
   }
 }
 
+function writeupSlugify(text, fallback = 'writeup') {
+  let s = String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  s = s.replace(/admin/g, 'post');
+  return s || fallback;
+}
+
 function hydrateWriteups(writeups) {
   const section = document.getElementById('ctf-writeups');
   if (!section) return;
@@ -512,17 +518,36 @@ function hydrateWriteups(writeups) {
   const titleEl = section.querySelector('.section-title');
   if (titleEl && writeups.section_title) titleEl.textContent = writeups.section_title;
 
+  const headerEl = section.querySelector('.section-header');
+  if (headerEl && !headerEl.querySelector('.section-all-link')) {
+    const allLink = document.createElement('a');
+    allLink.href = 'blog/writeups/index.html';
+    allLink.className = 'section-all-link mono';
+    allLink.innerHTML = 'All Writeups &rarr;';
+    headerEl.appendChild(allLink);
+  }
+
   const list = section.querySelector('.writeups-list');
   if (list && Array.isArray(writeups.items)) {
-    list.innerHTML = writeups.items.map(w => {
-      const primaryUrl = sanitizeUrl((w.links && w.links[0]?.url) || '#');
-      const readLabel = escapeHtml((w.links && w.links[0]?.title) || 'Read');
+    list.innerHTML = writeups.items.map((w, idx) => {
+      const hasBlocks = Array.isArray(w.blocks) && w.blocks.length > 0;
+      const mode = String(w.article_mode || '').toLowerCase();
+      const useInternalPage = mode !== 'external' && (mode === 'page' || hasBlocks);
+      const slug = writeupSlugify(w.slug || w.title, `writeup-${idx + 1}`);
+      const extUrl = sanitizeUrl((w.links && w.links[0]?.url) || '#');
+      const primaryUrl = useInternalPage ? `blog/writeups/${slug}/index.html` : (extUrl !== '#' ? extUrl : `blog/writeups/${slug}/index.html`);
+      const isExt = !useInternalPage && extUrl !== '#';
+      const targetAttrs = isExt ? 'target="_blank" rel="noopener noreferrer"' : '';
+      let readLabel = escapeHtml((w.links && w.links[0]?.title) || 'Read');
+      if (!isExt && readLabel === 'Read') readLabel = 'Read Writeup';
+
       return `
-        <a href="${primaryUrl}" class="writeup-entry" target="_blank" rel="noopener noreferrer">
+        <a href="${primaryUrl}" class="writeup-entry" ${targetAttrs}>
           <span class="writeup-entry-number">${escapeHtml(w.number || '01')}</span>
           <div class="writeup-entry-content">
             <div class="writeup-meta mono">
               <span class="writeup-date">${escapeHtml(w.date || '2025')}</span>
+              ${w.platform ? `<span class="writeup-date">${escapeHtml(w.platform)}</span>` : ''}
               <span class="writeup-difficulty ${escapeHtml(w.difficulty_class || 'easy')}">${escapeHtml(w.difficulty || 'Easy')}</span>
             </div>
             <h3 class="writeup-title">${escapeHtml(w.title)}</h3>
