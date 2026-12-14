@@ -42,6 +42,59 @@
           "url": "https://medium.com/@ashikrasul888/kerberos-authentication-6d51e0a6c771?sharedUserId=ashikrasul888"
         }
       ]
+    },
+    {
+      "id": "w-1797260933381",
+      "slug": "ass",
+      "number": "03",
+      "date": "2026",
+      "category": "Writeups",
+      "platform": "Hack The Box",
+      "difficulty": "Easy",
+      "difficulty_class": "easy",
+      "os": "Linux",
+      "article_mode": "page",
+      "title": "ass",
+      "excerpt": "assa",
+      "cover_image": "",
+      "tags": [],
+      "links": [
+        {
+          "title": "Read",
+          "url": "#"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "blk-1797260885437-ahuc",
+          "type": "heading",
+          "level": "h2",
+          "text": "AS!"
+        },
+        {
+          "id": "blk-1797260890492-i1ng",
+          "type": "text",
+          "text": "This is your first step into the world of cybersecurity. The course introduces key concepts like the CIA triad, offensive vs defensive security, common cybersecurity tools, vulnerabilities, exploits, threats, malware, cryptography, security frameworks, and more.\n\n\nPractical Security Fundamentals\n"
+        },
+        {
+          "id": "blk-1797260898636-8lwa",
+          "type": "terminal",
+          "title": "bash",
+          "lang": "bash",
+          "code": "WITH ValidOrders AS (\n    -- Step 1: Filter out canceled/refunded orders and normalize dates\n    SELECT \n        o.order_id,\n        o.customer_id,\n        o.order_date,\n        DATE_TRUNC('month', o.order_date) AS order_month,\n        o.shipping_country,\n        o.discount_amount\n    FROM orders o\n    WHERE o.status IN ('completed', 'shipped')\n      AND o.order_date >= CURRENT_DATE - INTERVAL '2 years'\n),\n\nOrderLineTotals AS (\n    -- Step 2: Calculate net revenue and item counts per order\n    SELECT \n        vo.order_id,\n        vo.customer_id,\n        vo.order_date,\n        vo.order_month,\n        vo.shipping_country,\n        COUNT(oi.product_id) AS total_items,\n        SUM(oi.quantity * oi.unit_price) - COALESCE(vo.discount_amount, 0) AS net_revenue\n    FROM ValidOrders vo\n    INNER JOIN order_items oi \n        ON vo.order_id = oi.order_id\n    GROUP BY \n        vo.order_id, vo.customer_id, vo.order_date, \n        vo.order_month, vo.shipping_country, vo.discount_amount\n),\n\nCustomerMetrics AS (\n    -- Step 3: Aggregate metrics per customer and rank them within their country\n    SELECT \n        c.customer_id,\n        CONCAT(c.first_name, ' ', c.last_name) AS customer_name,\n        c.email,\n        c.signup_date,\n        olt.shipping_country,\n        COUNT(olt.order_id) AS total_orders,\n        SUM(olt.total_items) AS lifetime_items_bought,\n        ROUND(SUM(olt.net_revenue), 2) AS lifetime_value,\n        ROUND(AVG(olt.net_revenue), 2) AS avg_order_value,\n        MIN(olt.order_date) AS first_order_date,\n        MAX(olt.order_date) AS last_order_date,\n        RANK() OVER (\n            PARTITION BY olt.shipping_country \n            ORDER BY SUM(olt.net_revenue) DESC\n        ) AS country_revenue_rank\n    FROM customers c\n    INNER JOIN OrderLineTotals olt \n        ON c.customer_id = olt.customer_id\n    GROUP BY \n        c.customer_id, c.first_name, c.last_name, \n        c.email, c.signup_date, olt.shipping_country\n),\n\nCategoryPreferences AS (\n    -- Step 4: Identify each customer's most purchased product category\n    SELECT DISTINCT ON (vo.customer_id)\n        vo.customer_id,\n        p.category_name AS favorite_category,\n        SUM(oi.quantity) AS category_units\n    FROM ValidOrders vo\n    JOIN order_items oi ON vo.order_id = oi.order_id\n    JOIN products p ON oi.product_id = p.product_id\n    GROUP BY vo.customer_id, p.category_name\n    ORDER BY vo.customer_id, category_units DESC\n)\n\n-- Step 5: Final combined output with customer segmentation\nSELECT \n    cm.customer_id,\n    cm.customer_name,\n    cm.email,\n    cm.shipping_country,\n    cm.country_revenue_rank,\n    cm.total_orders,\n    cm.lifetime_items_bought,\n    cm.lifetime_value,\n    cm.avg_order_value,\n    cp.favorite_category,\n    EXTRACT(DAY FROM (CURRENT_DATE - cm.last_order_date)) AS days_since_last_order,\n    CASE \n        WHEN cm.lifetime_value >= 1000 AND cm.total_orders >= 5 THEN 'VIP'\n        WHEN cm.lifetime_value >= 500 OR cm.total_orders >= 3 THEN 'Loyal'\n        WHEN EXTRACT(DAY FROM (CURRENT_DATE - cm.last_order_date)) > 180 THEN 'At Risk'\n        ELSE 'Standard'\n    END AS customer_segment\nFROM CustomerMetrics cm\nLEFT JOIN CategoryPreferences cp \n    ON cm.customer_id = cp.customer_id\nWHERE cm.lifetime_value > 0\nORDER BY cm.lifetime_value DESC, cm.total_orders DESC\nLIMIT 500;\n"
+        },
+        {
+          "id": "blk-1797260916005-r8ye",
+          "type": "heading",
+          "level": "h2",
+          "text": "DS@"
+        },
+        {
+          "id": "blk-1797260922484-mbiq",
+          "type": "text",
+          "text": "This is your first step into the world of cybersecurity. The course introduces key concepts like the CIA triad, offensive vs defensive security, common cybersecurity tools, vulnerabilities, exploits, threats, malware, cryptography, security frameworks, and more."
+        }
+      ]
     }
   ]
 }
