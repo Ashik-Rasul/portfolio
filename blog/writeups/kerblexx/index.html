@@ -116,6 +116,24 @@
 <p class="obs-p">What happens when a client requests a resource? Why does it need a TGT? Why isn’t the TGT enough to access a file server? What exactly happens inside the KDC? Who encrypts which ticket, and with whose secret key? How does the file server verify the client? And why does successful authentication not automatically mean access is granted? So, I decided to put everything together in one place.</p>
 <p class="obs-p">This blog is my attempt to understand Kerberos properly, using references from technical articles, documentation, and AI-assisted explanations, while organizing the complete process in my own words.</p>
 <p class="obs-p">I’m using one practical scenario throughout, from the initial request to the final moment when the file server grants access.</p>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <div class="terminal-header-left">
+      <span class="terminal-dots" aria-hidden="true">
+        <span class="terminal-dot dot-red"></span>
+        <span class="terminal-dot dot-amber"></span>
+        <span class="terminal-dot dot-green"></span>
+      </span>
+      <span class="terminal-title">bash</span>
+    </div>
+    <div class="terminal-header-right">
+      <span class="terminal-lang">bash</span>
+      <button type="button" class="terminal-copy-btn">Copy</button>
+    </div>
+  </div>
+  <pre class="terminal-pre"><code>while true; do echo &#x27;This will keep on looping until I stop it!&#x27;; sleep 1; done
+and Contol+Z</code></pre>
+</div>
 <p class="obs-p">No skipping important steps. No magically appearing tickets. We’re going through the entire process.</p>
 <p class="obs-p">Let’s see what happens behind the scenes.</p>
 <p class="obs-p">Our Scenario Before jumping into the authentication process, let’s establish our environment.</p>
